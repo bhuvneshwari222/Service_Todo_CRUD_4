@@ -7,8 +7,8 @@
                 <input required name="todoItem" ngModel #todoItem="ngModel" type="text" class="form-control">
             </div>
 
-            <button *ngIf="!isInEditMode" type="submit" mat-raised-button class="w-100" color="primary">Add Todo</button>
-            <button (click)="onUpdate()" *ngIf="isInEditMode" type="button" mat-raised-button class="w-100" color="primary">Update Todo</button>
+            <button [disabled]="todoForm.invalid" *ngIf="!isInEditMode" type="submit" mat-raised-button class="w-100" color="primary">Add Todo</button>
+            <button [disabled]="todoForm.invalid" (click)="onUpdate()" *ngIf="isInEditMode" type="button" mat-raised-button class="w-100" color="primary">Update Todo</button>
         </form>
     </mat-card-content>
 </mat-card>
